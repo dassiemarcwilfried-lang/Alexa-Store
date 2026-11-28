@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050914">
-<title>Alexa Store V9</title>
+<title>Alexa Store V10</title>
 
 <style>
 :root {
@@ -363,6 +363,12 @@ footer {
   object-fit: contain;
   display: block;
 }
+  .store-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 12px;
+    }
 
 /* ALEXA STORE V9 HYBRID EXPERIENCE */
 .v9-top{position:sticky;top:0;z-index:20;background:#071326ee;backdrop-filter:blur(14px);border-bottom:1px solid #183b60;padding:13px 16px}
@@ -385,6 +391,16 @@ footer {
 .section{max-width:1150px;margin:0 auto}
 .v9-empty{display:none;text-align:center;color:#9eabc0;padding:35px 15px}
 @media(min-width:700px){.v9-hero{max-width:1120px;margin:22px auto}.v9-pills{max-width:1150px;margin:auto}.apps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+
+/* V10 category explorer */
+.v10-category-block{padding:4px 15px 10px}
+.v10-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v10-category-grid button{min-height:76px;display:flex;align-items:center;gap:11px;text-align:left;padding:12px;border:1px solid #1d4268;border-radius:14px;background:linear-gradient(145deg,#101f35,#0b1423);color:#eaf5ff;font-weight:700;font-size:13px}
+.v10-category-grid button span{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#0a3764;font-size:20px;flex:0 0 38px}
+.v10-category-grid button.active{border-color:#00d9ff;background:#0c2b49}
+.v10-clear-category{margin-top:11px;border:1px solid #24517e;border-radius:10px;padding:10px 13px;background:#101a2b;color:#00d9ff;font-weight:700}
+@media(min-width:650px){.v10-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style>
 
@@ -413,14 +429,19 @@ footer {
 <body>
 <header class="v9-top">
  <div class="v9-head">
-  <div class="v9-brand"><div class="logo">AS</div><div><h1>Alexa <span style="color:#00d9ff">Store</span></h1><div class="version">PREMIUM MARKETPLACE • V9</div></div></div>
+  <div class="v9-brand">
+  <div class="logo">
+  <img src="images/alexa-logo.png"
+  alt="Alexa Store"
+  class="store-logo"
+></div><div><h1>Alexa <span style="color:#00d9ff">Store</span></h1><div class="version">PREMIUM MARKETPLACE • V10</div></div></div>
   <button class="v9-search-launch" onclick="goPage('search')">⌕ &nbsp; Search apps and games</button>
  </div>
 </header>
 
 <main>
  <section class="page active" id="homePage">
-  <div class="v9-hero"><div class="eyebrow">DISCOVER YOUR NEXT FAVOURITE</div><h2>Welcome to <span style="color:#00d9ff">Alexa Store</span></h2><p>Explore apps, discover games and find something brilliant for your Android device.</p></div>
+  <div class="v9-hero"><div class="eyebrow">DISCOVER YOUR NEXT FAVOURITE</div><h2>Welcome to <span style="color:#00d9ff">Alexa Store</span></h2><p>Explore apps, discover games and find something brilliant for your Android device.<font color="#9e7713">(we are working hard to improve your satisfaction)</font></p></div>
   <div class="ad-slot">Advertisement space<br><small>Approved advertising can be added here later.</small></div>
   <div class="v9-pills" id="homeCategories">
    <button class="active" onclick="setHomeCategory('All',this)">For you</button><button onclick="setHomeCategory('Communication',this)">Communication</button><button onclick="setHomeCategory('Tools',this)">Tools</button><button onclick="setHomeCategory('Music',this)">Music</button><button onclick="setHomeCategory('Video',this)">Video</button><button onclick="setHomeCategory('Design',this)">Design</button>
@@ -437,8 +458,26 @@ footer {
   <div class="page-title"><h2>Search</h2><p>Search apps and games in Alexa Store.</p></div>
   <div class="v9-hero" style="background:radial-gradient(circle at 85% 20%,#00d9ff55,transparent 34%),linear-gradient(125deg,#09234c,#123e78,#10172c)"><div class="eyebrow">ALEXA STORE</div><h2>Search Your Desired <span style="color:#00d9ff">Application.</span></h2><p>Explore apps available in the Alexa Store collection.</p></div>
   <div class="ad-slot">Advertisement space<br><small>Approved advertising can be added here later.</small></div>
-  <div class="v9-search-wrap"><input id="search" type="search" placeholder="Search apps, games, categories..." oninput="displayApps()" autocomplete="off"></div>
-  <div class="v9-pills"><button class="active" onclick="setSearchType('all',this)">All</button><button onclick="setSearchType('apps',this)">Apps</button><button onclick="setSearchType('games',this)">Games</button></div>
+  
+   <div class="section-title"><h2>Explore categories</h2><small>DISCOVER</small></div>
+   <button class="v10-clear-category" onclick="chooseSearchCategory('All',this)">Show all categories and apps</button>
+ </div>
+     <div class="v9-search-wrap"><input id="search" type="search" placeholder="Search apps, games, categories..." oninput="displayApps()" autocomplete="off"></div>
+   <div class="v10-category-grid" id="searchCategories">
+    <button onclick="chooseSearchCategory('Games',this)"><span>🎮</span>Games</button>
+    <button onclick="chooseSearchCategory('Communication',this)"><span>💬</span>Communication</button>
+    <button onclick="chooseSearchCategory('Music',this)"><span>🎵</span>Music &amp; audio</button>
+    <button onclick="chooseSearchCategory('Video',this)"><span>▶️</span>Video</button>
+    <button onclick="chooseSearchCategory('Tools',this)"><span>🧰</span>Tools</button>
+    <button onclick="chooseSearchCategory('Design',this)"><span>🎨</span>Art &amp; design</button>
+    <button onclick="chooseSearchCategory('Maps',this)"><span>🗺️</span>Maps</button>
+    <button onclick="chooseSearchCategory('Social',this)"><span>🌐</span>Social</button>
+    <button onclick="chooseSearchCategory('Photography',this)"><span>📷</span>Photography</button>
+    <button onclick="chooseSearchCategory('Entertainment',this)"><span>✨</span>Entertainment</button>
+    <button onclick="chooseSearchCategory('Shopping',this)"><span>🛍️</span>Shopping</button>
+    <button onclick="chooseSearchCategory('Productivity',this)"><span>📁</span>Productivity</button>
+   </div>
+     <div class="v9-pills"><button class="active" onclick="setSearchType('all',this)">All</button><button onclick="setSearchType('apps',this)">Apps</button><button onclick="setSearchType('games',this)">Games</button></div>
   <div class="section"><div class="apps" id="searchApps"></div><div class="v9-empty" id="empty">No results found. Try another search.</div></div>
  </section>
  <section class="page" id="appsPage">
@@ -455,7 +494,7 @@ footer {
  </section>
 </main>
 <footer>
- <h3 style="color:#00cfff;margin-bottom:8px">Alexa Store V9</h3>
+ <h3 style="color:#00cfff;margin-bottom:8px">Alexa Store V10</h3>
  Download • Explore • Enjoy<br><br>
  <div class="footer-links" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 auto 16px">
   <a href="about.html" style="color:#00d9ff;text-decoration:none">About Us</a>
@@ -540,11 +579,11 @@ footer {
         class="details-download"
         target="_blank"
         rel="noopener noreferrer">
-        OPEN APP PAGE
+        INSTALL FROM GOOGLE PLAY
       </a>
 
       <p class="details-note">
-        App information is supplied by the Alexa Store administrator.
+        App information is supplied by Alexa Store. Installation is completed securely through Google Play.
         Check the app details before downloading.
       </p>
 
@@ -557,7 +596,7 @@ footer {
 const defaultApps = [
   {
     name:"WhatsApp",
-    image:"WhatsApp.png",
+    image:"images/WhatsApp.png",
     category:"Communication",
     description:"Messaging and communication",
     fullDescription:"Stay connected with friends and family through messaging, voice calls and video calls.",
@@ -568,11 +607,11 @@ const defaultApps = [
     type:"free",
     trending:true,
     premium:false,
-    url:"https://play.google.com/store/search?q=WhatsApp&c=apps"
+    url:"https://play.google.com/store/apps/details?id=com.whatsapp"
   },
   {
     name:"Telegram",
-    image:"Telegram.png",
+    image:"images/Telegram.png",
     category:"Communication",
     description:"Messaging and communities",
     fullDescription:"Explore messaging, group conversations and channels with Telegram.",
@@ -583,11 +622,11 @@ const defaultApps = [
     type:"free",
     trending:true,
     premium:false,
-    url:"https://play.google.com/store/search?q=Telegram&c=apps"
+    url:"https://play.google.com/store/apps/details?id=org.telegram.messenger"
   },
   {
     name:"Google Maps",
-    image:"Maps.png",
+    image:"images/Maps.png",
     category:"Maps",
     description:"Maps and navigation",
     fullDescription:"Explore places, find locations and discover navigation features.",
@@ -598,11 +637,11 @@ const defaultApps = [
     type:"free",
     trending:true,
     premium:false,
-    url:"https://play.google.com/store/search?q=Google+Maps&c=apps"
+    url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps"
   },
   {
     name:"YouTube",
-    image:"YouTube.png",
+    image:"images/YouTube.png",
     category:"Video",
     description:"Video streaming",
     fullDescription:"Discover videos, creators and entertainment on YouTube.",
@@ -613,11 +652,11 @@ const defaultApps = [
     type:"free",
     trending:true,
     premium:false,
-    url:"https://play.google.com/store/search?q=YouTube&c=apps"
+    url:"https://play.google.com/store/apps/details?id=com.google.android.youtube"
   },
   {
     name:"Music Player",
-    image:"Music.png",
+    image:"images/Music.png",
     category:"Music",
     description:"Music and audio player",
     fullDescription:"Explore music player apps for enjoying your favourite audio.",
@@ -632,7 +671,7 @@ const defaultApps = [
   },
   {
     name:"Canva",
-    image:"anva.png",
+    image:"images/Canva.png",
     category:"Design",
     description:"Graphic design and creativity",
     fullDescription:"Explore graphic design tools for creating presentations, posters and other designs.",
@@ -647,7 +686,7 @@ const defaultApps = [
   },
   {
     name:"VLC",
-    image:"VLC.png",
+    image:"images/VLC.png",
     category:"Video",
     description:"Video and music player",
     fullDescription:"Explore VLC media player for video and audio playback.",
@@ -658,11 +697,11 @@ const defaultApps = [
     type:"free",
     trending:false,
     premium:false,
-    url:"https://play.google.com/store/search?q=VLC&c=apps"
+    url:"https://play.google.com/store/apps/details?id=org.videolan.vlc"
   },
   {
     name:"Minecraft",
-    image:"Minecraft.png",
+    image:"images/Minecraft.png",
     category:"Games",
     description:"Premium gaming experience",
     fullDescription:"Explore Minecraft, a creative game built around exploration and building.",
@@ -673,11 +712,11 @@ const defaultApps = [
     type:"paid",
     trending:true,
     premium:true,
-    url:"https://play.google.com/store/search?q=Minecraft&c=apps"
+    url:"https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"
   },
   {
     name:"Security",
-    image:"Security.png",
+    image:"images/Security.png",
     category:"Tools",
     description:"Security applications",
     fullDescription:"Explore apps designed to help with device security and protection.",
@@ -692,7 +731,7 @@ const defaultApps = [
   },
   {
     name:"Camera",
-    image:"Camera.png",
+    image:"images/Camera.png",
     category:"Tools",
     description:"Camera applications",
     fullDescription:"Discover camera apps and tools for photography.",
@@ -707,7 +746,7 @@ const defaultApps = [
   },
   {
     name:"File Manager",
-    image:"File_Manager.png",
+    image:"images/File_Manager.png",
     category:"Tools",
     description:"Manage your files",
     fullDescription:"Explore file manager apps for organising files and folders on your device.",
@@ -719,7 +758,29 @@ const defaultApps = [
     trending:false,
     premium:false,
     url:"https://play.google.com/store/search?q=file+manager&c=apps"
-  }
+  },
+  {name:"TikTok",image:"images/TikTok.png",category:"Video",description:"Short-form video and creator content",fullDescription:"Short-form video and creator content",version:"up to date",size:"Varies by device",developer:"not provided",features:["Short-form video and creator content"],type:"free",trending:true,premium:false,url:"https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically"},
+  {name:"Facebook",image:"images/Facebook.png",category:"Social",description:"Social networking and community",fullDescription:"Social networking and community",version:"up to date",size:"Varies by device",developer:"not provided",features:["Social networking and community"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.facebook.katana"},
+  {name:"Instagram",image:"images/Instagram.png",category:"Social",description:"Photo and video sharing",fullDescription:"Photo and video sharing",version:"up to date",size:"Varies by device",developer:"not provided",features:["Photo and video sharing"],type:"free",trending:true,premium:false,url:"https://play.google.com/store/apps/details?id=com.instagram.android"},
+  {name:"Netflix",image:"images/Netflix.png",category:"Entertainment",description:"Movies, series and entertainment streaming",fullDescription:"Movies, series and entertainment streaming",version:"up to date",size:"Varies by device",developer:"not provided",features:["Movies, series and entertainment streaming"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.netflix.mediaclient"},
+  {name:"Disney+",image:"images/Disney_Plus.png",category:"Entertainment",description:"Movies and series from Disney+",fullDescription:"Movies and series from Disney+",version:"up to date",size:"Varies by device",developer:"not provided",features:["Movies and series from Disney+"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.disney.disneyplus"},
+  {name:"PlayStation",image:"images/PlayStation.png",category:"Games",description:"Gaming platform and PlayStation companion tools",fullDescription:"Gaming platform and PlayStation companion tools",version:"up to date",size:"Varies by device",developer:"not provided",features:["Gaming platform and PlayStation companion tools"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/search?q=PlayStation&c=apps"},
+  {name:"Garena Free Fire",image:"images/Garena_Free_Fire.png",category:"Games",description:"Battle royale mobile game",fullDescription:"Battle royale mobile game",version:"up to date",size:"Varies by device",developer:"not provided",features:["Battle royale mobile game"],type:"free",trending:true,premium:false,url:"https://play.google.com/store/apps/details?id=com.dts.freefireth"},
+  {name:"Xbox",image:"images/Xbox.png",category:"Games",description:"Gaming, friends and Xbox services",fullDescription:"Gaming, friends and Xbox services",version:"up to date",size:"Varies by device",developer:"not provided",features:["Gaming, friends and Xbox services"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/search?q=Xbox&c=apps"},
+  {name:"Spotify",image:"images/Spotify.png",category:"Music",description:"Music and audio streaming",fullDescription:"Music and audio streaming",version:"up to date",size:"Varies by device",developer:"not provided",features:["Music and audio streaming"],type:"free",trending:true,premium:false,url:"https://play.google.com/store/apps/details?id=com.spotify.music"},
+  {name:"Pinterest",image:"images/Pinterest.png",category:"Design",description:"Discover and save creative ideas",fullDescription:"Discover and save creative ideas",version:"up to date",size:"Varies by device",developer:"not provided",features:["Discover and save creative ideas"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.pinterest"},
+  {name:"Google Play",image:"images/Google_Play.png",category:"Tools",description:"Discover Android apps and digital content",fullDescription:"Discover Android apps and digital content",version:"up to date",size:"Varies by device",developer:"not provided",features:["Discover Android apps and digital content"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.android.vending"},
+  {name:"Gmail",image:"images/Gmail.png",category:"Productivity",description:"Email and inbox management",fullDescription:"Email and inbox management",version:"up to date",size:"Varies by device",developer:"not provided",features:["Email and inbox management"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.google.android.gm"},
+  {name:"CapCut",image:"images/CapCut.png",category:"Design",description:"Video editing and creative tools",fullDescription:"Video editing and creative tools",version:"up to date",size:"Varies by device",developer:"not provided",features:["Video editing and creative tools"],type:"free",trending:true,premium:false,url:"https://play.google.com/store/apps/details?id=com.lemon.lvoverseas"},
+  {name:"Clash of Clans",image:"images/Clash_of_Clans.png",category:"Games",description:"Strategy game with village building",fullDescription:"Strategy game with village building",version:"up to date",size:"Varies by device",developer:"not provided",features:["Strategy game with village building"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.supercell.clashofclans"},
+  {name:"Amazon Shopping",image:"images/Amazon.png",category:"Shopping",description:"Online shopping and product discovery",fullDescription:"Online shopping and product discovery",version:"up to date",size:"Varies by device",developer:"not provided",features:["Online shopping and product discovery"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping"},
+  {name:"X",image:"images/X.png",category:"Social",description:"Social updates and conversations",fullDescription:"Social updates and conversations",version:"up to date",size:"Varies by device",developer:"not provided",features:["Social updates and conversations"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.twitter.android"},
+  {name:"Adobe Acrobat",image:"images/Adobe_Acrobat.png",category:"Productivity",description:"Read and manage PDF documents",fullDescription:"Read and manage PDF documents",version:"up to date",size:"Varies by device",developer:"not provided",features:["Read and manage PDF documents"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.adobe.reader"},
+  {name:"Call of Duty Mobile",image:"images/Call_of_Duty_Mobile.png",category:"Games",description:"Action multiplayer mobile game",fullDescription:"Action multiplayer mobile game",version:"up to date",size:"Varies by device",developer:"not provided",features:["Action multiplayer mobile game"],type:"free",trending:true,premium:false,url:"https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter"},
+  {name:"PUBG Mobile",image:"images/PUBG_Mobile.png",category:"Games",description:"Battle royale mobile game",fullDescription:"Battle royale mobile game",version:"up to date",size:"Varies by device",developer:"not provided",features:["Battle royale mobile game"],type:"free",trending:true,premium:false,url:"https://play.google.com/store/apps/details?id=com.tencent.ig"},
+  {name:"Messenger",image:"images/Messenger.png",category:"Communication",description:"Messaging and calls",fullDescription:"Messaging and calls",version:"up to date",size:"Varies by device",developer:"not provided",features:["Messaging and calls"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.facebook.orca"},
+  {name:"Chrome",image:"images/Chrome.png",category:"Tools",description:"Web browsing",fullDescription:"Web browsing",version:"up to date",size:"Varies by device",developer:"not provided",features:["Web browsing"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.android.chrome"},
+  {name:"YouTube Music",image:"images/YouTube_Music.png",category:"Music",description:"Music streaming and playlists",fullDescription:"Music streaming and playlists",version:"up to date",size:"Varies by device",developer:"not provided",features:["Music streaming and playlists"],type:"free",trending:false,premium:false,url:"https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music"},
 ];
 
 /* ADMIN DASHBOARD CONNECTION */
@@ -757,6 +818,24 @@ function safeLink(value) {
   return /^https?:\/\//i.test(url) ? url : "#";
 }
 
+
+
+function getInstallDestination(value) {
+  const raw = String(value || "").trim();
+  if (!/^https:\/\/play\.google\.com\//i.test(raw)) return safeLink(raw);
+
+  try {
+    const parsed = new URL(raw);
+    const appId = parsed.searchParams.get("id");
+    if (parsed.pathname.includes("/store/apps/details") && appId) {
+      return "https://play.google.com/store/apps/details?id=" + encodeURIComponent(appId);
+    }
+    // Keep existing Play Store search URLs working for apps without a confirmed package ID.
+    return raw;
+  } catch (error) {
+    return safeLink(raw);
+  }
+}
 
 function safeImage(value) {
   const image = String(value || "").trim();
@@ -872,6 +951,7 @@ function createCard(app,index) {
 let activePage = "home";
 let homeCategory = "All";
 let searchType = "all";
+let searchCategory = "All";
 
 function goPage(page){
  activePage=page;
@@ -887,6 +967,17 @@ function setHomeCategory(category,button){
  homeCategory=category;
  document.querySelectorAll("#homeCategories button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active"); displayApps();
+}
+function chooseSearchCategory(category,button){
+ searchCategory=category;
+ const grid=document.getElementById("searchCategories");
+ if(grid) grid.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+ if(button && button.parentElement===grid) button.classList.add("active");
+ const input=document.getElementById("search");
+ if(input) input.value="";
+ displayApps();
+ const results=document.getElementById("searchApps");
+ if(results) results.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function setSearchType(type,button){
  searchType=type;
@@ -908,7 +999,7 @@ function displayApps(){
  if(activePage==="apps") put("allApps",filtered.filter(a=>categoryFor(a).toLowerCase()!=="games"));
  if(activePage==="premium") put("premiumApps",filtered.filter(a=>a.premium || a.type==="paid"));
  if(activePage==="search"){
-  const results=filtered.filter(a=>searchType==="all" || (searchType==="games" ? categoryFor(a).toLowerCase()==="games" : categoryFor(a).toLowerCase()!=="games"));
+  const results=filtered.filter(a=>(searchType==="all" || (searchType==="games" ? categoryFor(a).toLowerCase()==="games" : categoryFor(a).toLowerCase()!=="games")) && (searchCategory==="All" || categoryFor(a).toLowerCase()===searchCategory.toLowerCase() || (searchCategory==="Social" && /social|communication/.test(categoryFor(a).toLowerCase())) || (searchCategory==="Entertainment" && /video|music|entertainment/.test(categoryFor(a).toLowerCase())) || (searchCategory==="Photography" && /design|camera|photo/.test(categoryFor(a).toLowerCase())) || (searchCategory==="Shopping" && /shopping/.test(categoryFor(a).toLowerCase())) || (searchCategory==="Productivity" && /tools|productivity/.test(categoryFor(a).toLowerCase()))));
   put("searchApps",results);
   document.getElementById("empty").style.display=results.length?"none":"block";
  }
@@ -1005,24 +1096,23 @@ function openDetails(index) {
     screenshots.innerHTML = "";
     screenshotsSection.style.display = "none";
   }
-  /* DOWNLOAD LINK */
+  /* INSTALL THROUGH GOOGLE PLAY */
 
   const downloadButton = document.getElementById("detailDownload");
-
-  const destination = safeLink(
-    app.url || app.downloadUrl || app.download
+  const destination = getInstallDestination(
+    app.url || app.playUrl || app.googlePlayUrl || app.downloadUrl || app.download
   );
 
   downloadButton.href = destination;
-
-  downloadButton.classList.toggle("paid",isPaid);
+  downloadButton.target = "_blank";
+  downloadButton.rel = "noopener noreferrer";
+  downloadButton.classList.toggle("paid", isPaid);
 
   downloadButton.textContent = destination === "#"
-    ? "LINK NOT AVAILABLE"
-    : isPaid ? "VIEW APP PRICE" : "DOWNLOAD APP FROM PAGE";
+    ? "INSTALL LINK NOT AVAILABLE"
+    : isPaid ? "VIEW APP ON GOOGLE PLAY" : "INSTALL FROM GOOGLE PLAY";
 
-  downloadButton.style.opacity =
-    destination === "#" ? ".5" : "1";
+  downloadButton.style.opacity = destination === "#" ? ".5" : "1";
 
   document.getElementById("detailsOverlay")
     .classList.add("show");
